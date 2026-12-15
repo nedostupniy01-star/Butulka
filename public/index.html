@@ -3,179 +3,161 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Putulka — 12 Nəfərlik Masa</title>
+<title>Putulka — Spin The Bottle</title>
 <style>
 *{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#14101f;color:#fff}
-header{padding:14px;text-align:center;background:#1f1833;font-weight:bold;font-size:20px}
-header span{color:#ff4d8d}
-.container{padding:12px;max-width:480px;margin:auto}
-.card{background:#221a3d;border-radius:16px;padding:14px;margin-bottom:12px}
-button{background:#ff4d8d;color:#fff;border:0;padding:10px 14px;border-radius:12px;font-weight:bold;cursor:pointer;width:100%;margin-top:8px}
-button.sec{background:#2e2a4d}
-input{width:100%;padding:10px;border-radius:10px;border:0;margin-top:8px;background:#2e2a4d;color:#fff}
-.table{position:relative;width:320px;height:320px;margin:16px auto;border-radius:50%;background:#2a2148;border:3px solid #ff4d8d}
-.seat{position:absolute;width:48px;height:48px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;text-align:center;transform:translate(-50%,-50%);border:2px solid #ff4d8d;overflow:hidden}
-.seat.you{border-color:#00e676;box-shadow:0 0 10px #00e676}
-#bottle{position:absolute;left:50%;top:50%;width:84px;height:24px;background:#ffcc00;border-radius:20px;transform:translate(-50%,-50%);transition:transform 1.9s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center;color:#000;font-weight:bold;font-size:12px;z-index:5}
-#bottle::after{content:"🍾";position:absolute;right:-8px}
-#chat{height:140px;overflow:auto;background:#15112a;border-radius:12px;padding:8px;font-size:13px}
-.msg{margin:4px 0;word-break:break-word}
-.gifts{display:flex;gap:6px;flex-wrap:wrap}
-.gifts button{font-size:16px;width:auto;flex:1}
+body{margin:0;background:#1a0b2e;color:#fff;overflow-x:hidden}
 .hidden{display:none}
-.row{display:flex;justify-content:space-between;align-items:center;background:#2e2a4d;padding:8px;border-radius:10px;margin-top:6px;gap:6px}
-.row button{width:auto;margin:0}
-.small{font-size:12px;opacity:.7}
-#giftLayer{position:fixed;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;z-index:999}
-.giftBig{font-size:100px;animation:giftFly 2.2s ease forwards;text-align:center}
-@keyframes giftFly{0%{transform:scale(0) rotate(-20deg);opacity:0}30%{transform:scale(1.4) rotate(10deg);opacity:1}70%{transform:scale(1) translateY(-20px)}100%{transform:scale(0.5) translateY(-120px);opacity:0}}
-#balance{position:fixed;top:10px;right:10px;background:#ff4d8d;padding:6px 12px;border-radius:20px;font-weight:bold;z-index:1000;font-size:13px}
+/* LOADING */
+#loader{position:fixed;inset:0;background:#7dbb5a;background-image:radial-gradient(rgba(255,255,255,.15) 2px, transparent 2px);background-size:40px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1000}
+#loader h1{font-size:64px;color:#ff9d00;text-shadow:0 5px 0 #c96a00;margin:0;line-height:.9;text-align:center}
+#loader h1 span{font-size:42px;display:block}
+#loadBar{width:70%;height:22px;background:#fff;border-radius:20px;margin-top:30px;overflow:hidden}
+#loadFill{height:100%;width:0%;background:#a4d65e;transition:width .3s}
+/* HEADER */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px;background:#1a0b2e}
+.logo{font-weight:900;font-size:20px}.logo span{color:#ff4d8d}
+.pills{display:flex;gap:6px}.pill{background:#2a1850;padding:6px 10px;border-radius:20px;font-size:13px}
+/* PROFILE */
+.profile{background:linear-gradient(180deg,#4a1e8a,#2a1055);border-radius:24px;margin:10px;padding:16px;text-align:center}
+.avatar{width:130px;height:130px;border-radius:50%;border:4px solid #ff4d8d;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:50px;margin:0 auto;position:relative}
+.crown{position:absolute;top:-28px;left:50%;transform:translateX(-50%);font-size:36px}
+.name{font-size:22px;font-weight:bold;margin-top:10px}
+.badges{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.badge{background:#2a1055;padding:6px 12px;border-radius:20px;font-size:13px;border:1px solid #ff4d8d}
+.bio{background:#150a2e;padding:10px;border-radius:20px;margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px}
+.stat{padding:14px;border-radius:16px;text-align:left}
+.stat b{font-size:22px;display:block}
+.pink{background:linear-gradient(135deg,#ff4d8d,#7a1e4d)}.blue{background:linear-gradient(135deg,#2aa5ff,#123a7a)}.teal{background:linear-gradient(135deg,#00c9a7,#0a5a4a)}.green{background:linear-gradient(135deg,#7dbb5a,#2a5a1e)}
+button{background:#ff4d8d;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:bold;cursor:pointer;width:100%;margin-top:8px}
+button.sec{background:#2e2a4d}button.greenBtn{background:#00a86b}
+input{width:100%;padding:12px;border-radius:12px;border:0;margin-top:8px;background:#2e2a4d;color:#fff}
+/* OYUNLAR */
+.page{padding:10px;max-width:480px;margin:auto}
+.gameCard{background:#fff;color:#111;border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.gameCard .icon{font-size:48px}
+.gameCard small{color:#666}
+.bigCard{background:#1db954;color:#fff;border-radius:20px;padding:16px;display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px}
+.bigCard h2{margin:0;font-size:26px}
+.tableRow{background:#fff;color:#111;border-radius:16px;padding:12px;min-width:210px;margin-right:10px}
+.bar{display:flex;gap:3px;margin:8px 0}.bar i{width:14px;height:22px;border-radius:4px;background:#e5e5e5;display:block}.bar i.on{background:#2aa5ff}.bar i.pinkOn{background:#ff4d8d}
+.tablesScroll{display:flex;overflow-x:auto;padding-bottom:8px}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#1a0b2e;display:flex;justify-content:space-around;padding:8px 4px;border-top:1px solid #333;z-index:100}
+.bottomNav div{text-align:center;font-size:11px;opacity:.7}.bottomNav div.active{opacity:1;color:#ff4d8d}
+/* MASA ICI */
+.wood{background:#c68a3d;background-image:repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 20px, transparent 20px 40px);min-height:100vh;padding-bottom:80px}
+.topGame{display:flex;justify-content:space-between;align-items:center;padding:10px;background:rgba(0,0,0,.2)}
+.tableWood{position:relative;width:340px;height:380px;margin:10px auto}
+.seat{position:absolute;width:62px;height:62px;border-radius:12px;background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;font-weight:bold;overflow:hidden;border:2px solid #fff}
+.seat small{font-size:10px}
+.seat.you{border-color:#00e676;box-shadow:0 0 12px #00e676}
+#bottle{position:absolute;left:50%;top:52%;width:34px;height:130px;background:linear-gradient(90deg,#b8e0a0,#5aa06a,#b8e0a0);border-radius:16px 16px 22px 22px;transform:translate(-50%,-50%);transition:transform 1.9s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center;font-size:22px;z-index:5;box-shadow:0 10px 20px rgba(0,0,0,.4)}
+#bottle::before{content:"";position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:14px;height:24px;background:#d9f0c0;border-radius:6px}
+#chatBox{height:120px;overflow:auto;background:#fff;color:#111;border-radius:12px;padding:8px;margin:10px;font-size:13px}
+.musicBar{background:#fff;color:#111;margin:10px;padding:8px;border-radius:12px;display:flex;gap:8px;align-items:center}
 </style>
 </head>
 <body>
-<div id="balance">🪙 <span id="coinCount">500</span> coin</div>
-<header>PUTULKA <span>• 12 Nəfər</span></header>
-<div class="container">
-<div class="card" id="loginBox">
-  <h3>Oyuna Giriş</h3>
+
+<div id="loader"><h1>SPIN<span>the Bottle</span></h1><div id="loadBar"><div id="loadFill"></div></div></div>
+<div id="balance" style="display:none"></div>
+
+<!-- PROFIL + GIRIS -->
+<div id="screenProfile" class="page hidden">
+  <div class="topbar"><div class="logo">👑 Bizi<span>Masa</span></div><div class="pills"><span class="pill">💎 1k</span><span class="pill">⭐ 3.8k</span><span class="pill">🔔</span></div></div>
+  <div class="profile">
+    <div class="avatar"><span class="crown">👑</span><span id="avatarEmoji">😊</span></div>
+    <div class="name" id="profileName">Şah</div>
+    <div style="opacity:.8">BiziMasa-da hər zaman birlikdəyik ❤️</div>
+    <div class="badges"><span class="badge">ID 28</span><span class="badge">⭐ Rütbə: Təcrübəli</span></div>
+    <div class="bio">Sakitlik də bir gücdür. ✏️</div>
+  </div>
+  <div class="stats">
+    <div class="stat pink"><b>0</b>Bəyənmə ❤️</div>
+    <div class="stat blue"><b>1</b>İzləyici 👤</div>
+    <div class="stat teal"><b>0</b>İzlənilən 👥</div>
+    <div class="stat green"><b>16g 02:14:45</b>2027 Yeni ilə qalıb 🎄</div>
+  </div>
   <input id="myName" placeholder="Adını yaz... məs: Ali">
-  <button onclick="enterGame()">Masaları Gör</button>
+  <button onclick="goGames()">Oyunlara Gir →</button>
   <button class="sec" onclick="showAdmin()">Admin Panel</button>
-  <p class="small">Admin şifrə: 1234</p>
 </div>
-<div class="card hidden" id="tablesBox">
-  <h3>Masalar — Hər masada 12 yer</h3>
-  <div id="tablesList"></div>
-</div>
-<div class="card hidden" id="gameBox">
-  <h3 id="tableTitle">Masa</h3>
-  <p id="turnText" class="small">Bağlanılır...</p>
-  <div class="table" id="tableCircle"><div id="bottle">BUTULKA</div></div>
-  <button onclick="spin()">🔄 BUTULKANI FIRLAT</button>
-  <div id="resultBox" class="hidden">
-    <p id="resultText"></p>
-    <button onclick="decision(true)">✅ Qəbul Et</button>
-    <button class="sec" onclick="decision(false)">❌ İmtina Et</button>
+
+<!-- OYUNLAR -->
+<div id="screenGames" class="page hidden">
+  <h1 style="font-size:36px;margin:6px 0">Oyunlar</h1>
+  <p style="opacity:.7;margin-top:0">Birbaşa daxil ol - seçim, gözləmə yoxdur.</p>
+  <div class="gameCard"><div class="icon">🍾❤️</div><div style="flex:1"><b>Şüşəni fırlat</b><br><small>22 nəfər masalarda</small></div><button class="greenBtn" style="width:50px;border-radius:50%;height:50px" onclick="showTables()">→</button></div>
+  <div style="display:flex;gap:10px">
+    <div class="bigCard" style="flex:1.3"><div><h2>Şüşəni fırlat</h2><small>22 nəfər masalarda</small><br><button class="sec" style="width:50px;border-radius:50%">→</button></div><div style="font-size:70px">🍾</div></div>
+    <div class="gameCard" style="flex:1;flex-direction:column;align-items:flex-start"><b>📹 Video paylaş</b><small>Qısa klip yüklə</small></div>
   </div>
-  <h4>Çat</h4>
-  <div id="chat"></div>
-  <input id="chatInput" placeholder="Mesaj yaz...">
-  <button class="sec" onclick="sendChat()">Göndər</button>
-  <h4>Hədiyyə — Uçan Hədiyyə</h4>
-  <div class="gifts">
-    <button onclick="sendGift('🌹')">🌹 0</button>
-    <button onclick="sendGift('❤️')">❤️ 0</button>
-    <button onclick="sendGift('💎')">💎 50</button>
-    <button onclick="sendGift('🍾')">🍾 100</button>
-    <button onclick="sendGift('👑')">👑 200</button>
-    <button onclick="sendGift('🚀')">🚀 500</button>
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3>Masalar indi</h3><span>👑 Masa yarat &nbsp; Yenilə</span></div>
+  <div id="tablesList" class="tablesScroll"></div>
+  <div class="gameCard"><div class="icon">🌙</div><div style="flex:1"><b>Gecə otaqları</b><br><small>Səsli, görüntülü söhbət</small></div><button class="greenBtn" style="width:50px;border-radius:50%;height:50px">→</button></div>
+  <div style="height:70px"></div>
+</div>
+
+<!-- MASA -->
+<div id="screenTable" class="wood hidden">
+  <div class="topGame"><span>❤️ <span id="heartCount">3769</span></span><span>🎰 5 gün</span><span>#2 6 saat</span><span>⚙️</span><span>Masa <b id="tableNo">666</b></span></div>
+  <div class="tableWood" id="tableCircle"><div id="bottle">🍾</div></div>
+  <div style="text-align:center;font-weight:bold">Sənin seçimin</div>
+  <button onclick="spin()" style="width:90%;margin:10px auto;display:block">🔄 ŞÜŞƏNİ FIRLAT</button>
+  <div id="resultBox" class="hidden" style="background:#fff;color:#111;margin:10px;padding:12px;border-radius:12px;text-align:center"><p id="resultText"></p><button onclick="decision(true)">✅ Qəbul Et</button><button class="sec" onclick="decision(false)">❌ İmtina Et</button></div>
+  <div id="chatBox"></div>
+  <div class="musicBar"><span>🎵</span><span style="flex:1">Mustafa Ceceli - Simsiyah</span><span>🔊</span><span>━━━●</span></div>
+  <div style="display:flex;gap:6px;padding:0 10px">
+    <button onclick="sendGift('🌹')" class="sec">🌹 0</button>
+    <button onclick="sendGift('💎')" class="sec">💎 50</button>
+    <button onclick="sendGift('👑')" class="sec">👑 200</button>
   </div>
-  <button class="sec" onclick="location.reload()">← Başqa Masaya Keç</button>
+  <div style="display:flex;gap:8px;padding:10px"><input id="chatInput" placeholder="Mesajı bura yaz" style="margin:0"><button onclick="sendChat()" style="width:60px;margin:0">➤</button></div>
 </div>
-<div class="card hidden" id="adminBox">
-  <h3>Admin Panel</h3>
-  <input id="adminPass" type="password" placeholder="Admin şifrəsi">
-  <input id="blockName" placeholder="Bloklanacaq ad">
-  <button onclick="blockUser()">Blokla</button>
-  <div id="adminLog" class="small" style="margin-top:8px"></div>
-  <button class="sec" onclick="location.reload()">Geri</button>
+
+<!-- ADMIN -->
+<div id="screenAdmin" class="page hidden">
+  <h3>Admin Panel</h3><input id="adminPass" type="password" placeholder="Şifrə: 1234"><input id="blockName" placeholder="Bloklanacaq ad"><button onclick="blockUser()">Blokla</button><button class="sec" onclick="location.reload()">Geri</button>
 </div>
+
+<div class="bottomNav">
+  <div onclick="showScreen('screenProfile')">🏠<br>Ana səhifə</div>
+  <div class="active" onclick="showScreen('screenGames')">🎮<br>Oyunlar</div>
+  <div>💬<br>Söhbət</div><div>👥<br>Dostlar</div><div>🛒<br>AVM</div><div>👤<br>Profilim</div><div>⚙️<br>Ayarlar</div><div>👑<br>VIP</div>
 </div>
-<div id="giftLayer"></div>
+<div id="giftLayer" style="position:fixed;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;z-index:999"></div>
+
 <script src="/socket.io/socket.io.js"></script>
 <script>
 const socket = io();
-let myName = "Qonaq";
-let currentTableId = null;
-let players = Array(12).fill(null);
-let coins = 500;
-const giftPrices = { '🌹':0, '❤️':0, '💎':50, '🍾':100, '👑':200, '🚀':500 };
-function enterGame(){
-  myName = document.getElementById('myName').value.trim() || "Qonaq";
-  document.getElementById('loginBox').classList.add('hidden');
-  document.getElementById('tablesBox').classList.remove('hidden');
-}
-function showAdmin(){
-  document.getElementById('loginBox').classList.add('hidden');
-  document.getElementById('adminBox').classList.remove('hidden');
-}
-function blockUser(){
-  const password = document.getElementById('adminPass').value;
-  const name = document.getElementById('blockName').value.trim();
-  if(!name) return alert("Ad yaz");
-  socket.emit('adminBlock', { password, name });
-  document.getElementById('adminLog').innerText = name + " üçün blok əmri göndərildi";
-}
-socket.on('tables', (tables) => {
-  document.getElementById('tablesList').innerHTML = tables.map(t =>
-    `<div class="row"><span>${t.name} — ${t.filled}/12</span><button onclick="joinTable(${t.id},'${t.name}')">Gir</button></div>`
-  ).join('');
+let myName="Şah", coins=500, players=Array(12).fill(null), currentTableId=null;
+let w=0; let iv=setInterval(()=>{ w+=20; document.getElementById('loadFill').style.width=w+'%'; if(w>=100){clearInterval(iv); document.getElementById('loader').style.display='none'; showScreen('screenProfile'); } },250);
+function showScreen(id){ ['screenProfile','screenGames','screenTable','screenAdmin'].forEach(s=>document.getElementById(s).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); window.scrollTo(0,0); }
+function showAdmin(){ showScreen('screenAdmin'); }
+function goGames(){ myName=document.getElementById('myName').value.trim()||"Şah"; document.getElementById('profileName').innerText=myName; document.getElementById('avatarEmoji').innerText=myName[0].toUpperCase(); showScreen('screenGames'); }
+function showTables(){ showScreen('screenGames'); }
+function blockUser(){ const p=document.getElementById('adminPass').value; const n=document.getElementById('blockName').value; socket.emit('adminBlock',{password:p,name:n}); alert(n+" bloklandı"); }
+socket.on('tables', (tables)=>{
+  document.getElementById('tablesList').innerHTML=tables.map(t=>{
+    let filled=t.filled; let bar=""; for(let i=0;i<12;i++){ bar+=`<i class="${i<filled?(i<filled-1?'on':'pinkOn'):''}"></i>` }
+    return `<div class="tableRow"><b>Könül masa ${t.id}</b> <span style="float:right">${filled}/12</span><div class="bar">${bar}</div><div style="display:flex;justify-content:space-between"><span>♂ ${Math.max(0,filled-1)} • ♀ 1</span><button class="sec" style="width:auto;margin:0" onclick="joinTable(${t.id},'${t.name}')">Qoşul →</button></div></div>`
+  }).join('');
 });
-function joinTable(id, name){
-  currentTableId = id;
-  document.getElementById('tablesBox').classList.add('hidden');
-  document.getElementById('gameBox').classList.remove('hidden');
-  document.getElementById('tableTitle').innerText = name + " — 12 Nəfər";
-  socket.emit('join', { tableId: id, name: myName });
-}
-function renderSeats(){
-  const circle = document.getElementById('tableCircle');
-  circle.querySelectorAll('.seat').forEach(e => e.remove());
-  players.forEach((p, i) => {
-    const d = document.createElement('div');
-    d.className = 'seat' + (p && p.name === myName ? ' you' : '');
-    d.innerText = p ? p.name.slice(0,6) : "BOŞ";
-    const angle = (i/12)*360;
-    const rad = angle * Math.PI / 180;
-    d.style.left = (160 + Math.cos(rad)*135) + 'px';
-    d.style.top = (160 + Math.sin(rad)*135) + 'px';
-    circle.appendChild(d);
-  });
-}
-socket.on('updatePlayers', (newPlayers) => {
-  players = newPlayers;
-  renderSeats();
-  const filled = players.filter(p=>p).length;
-  document.getElementById('turnText').innerText = `Masada: ${filled}/12 nəfər — ${myName} kimi girdin`;
-});
-socket.on('chat', (m) => {
-  const c = document.getElementById('chat');
-  c.innerHTML += `<div class="msg"><b>${m.user}:</b> ${m.text}</div>`;
-  c.scrollTop = c.scrollHeight;
-});
+function joinTable(id,name){ currentTableId=id; document.getElementById('tableNo').innerText=id; showScreen('screenTable'); socket.emit('join',{tableId:id,name:myName}); }
+function renderSeats(){ const c=document.getElementById('tableCircle'); c.querySelectorAll('.seat').forEach(e=>e.remove()); players.forEach((p,i)=>{ const d=document.createElement('div'); d.className='seat'+(p&&p.name===myName?' you':''); d.innerHTML=`${p?'😊':'➕'}<small>${p?p.name.slice(0,6):'BOŞ'}</small>`; const a=(i/12)*360, r=a*Math.PI/180; d.style.left=(170+Math.cos(r)*145)+'px'; d.style.top=(190+Math.sin(r)*155)+'px'; d.style.transform='translate(-50%,-50%)'; c.appendChild(d); }); }
+socket.on('updatePlayers', (np)=>{ players=np; renderSeats(); });
+socket.on('chat', (m)=>{ const c=document.getElementById('chatBox'); c.innerHTML+=`<div><b>${m.user}:</b> ${m.text}</div>`; c.scrollTop=c.scrollHeight; });
 function spin(){ socket.emit('spin'); }
-function sendChat(){
-  const inp = document.getElementById('chatInput');
-  if(!inp.value.trim()) return;
-  socket.emit('chat', inp.value);
-  inp.value = "";
-}
-function sendGift(g){
-  let price = giftPrices[g] || 0;
-  if(coins < price) return alert("Coinin çatmır! Balans: "+coins);
-  coins -= price;
-  document.getElementById('coinCount').innerText = coins;
-  socket.emit('gift', { emoji: g, from: myName, price });
-}
-socket.on('giftFly', (data) => {
-  const layer = document.getElementById('giftLayer');
-  layer.innerHTML = `<div class="giftBig">${data.emoji}<div style="font-size:16px;color:#fff">${data.from} göndərdi!</div></div>`;
-  setTimeout(()=> layer.innerHTML="", 2200);
-});
-function decision(ok){ socket.emit('decision', ok); document.getElementById('resultBox').classList.add('hidden'); }
-socket.on('bottleSpin', (data) => {
-  document.getElementById('bottle').style.transform = `translate(-50%,-50%) rotate(${data.angle}deg)`;
-});
-socket.on('spinResult', (data) => {
-  document.getElementById('resultBox').classList.remove('hidden');
-  document.getElementById('resultText').innerText = `Butulka düşdü: ${data.targetName} — Qəbul edirsən?`;
-});
-socket.on('error', (msg) => alert(msg));
-socket.on('userBlocked', (name) => {
-  if(name === myName) alert("Sən admin tərəfindən bloklandın");
-});
-document.getElementById('chatInput')?.addEventListener('keydown', e => { if(e.key==='Enter') sendChat(); });
+function sendChat(){ const inp=document.getElementById('chatInput'); if(!inp.value.trim())return; socket.emit('chat',inp.value); inp.value=""; }
+const prices={'🌹':0,'💎':50,'👑':200};
+function sendGift(g){ let price=prices[g]||0; if(coins<price) return alert("Coin çatmır"); coins-=price; socket.emit('gift',{emoji:g,from:myName,price}); }
+socket.on('giftFly', (d)=>{ const l=document.getElementById('giftLayer'); l.innerHTML=`<div style="font-size:110px;text-align:center;animation:pop 2s forwards">${d.emoji}<div style="font-size:16px;color:#fff">${d.from} göndərdi!</div></div>`; setTimeout(()=>l.innerHTML="",2100); });
+function decision(ok){ socket.emit('decision',ok); document.getElementById('resultBox').classList.add('hidden'); }
+socket.on('bottleSpin', (d)=>{ document.getElementById('bottle').style.transform=`translate(-50%,-50%) rotate(${d.angle}deg)`; });
+socket.on('spinResult', (d)=>{ document.getElementById('resultBox').classList.remove('hidden'); document.getElementById('resultText').innerText=`Şüşə düşdü: ${d.targetName} — Qəbul edirsən?`; });
+socket.on('error', (m)=>alert(m));
 </script>
+<style>@keyframes pop{0%{transform:scale(0)}30%{transform:scale(1.3)}100%{transform:scale(.5) translateY(-80px);opacity:0}}</style>
 </body>
 </html>
